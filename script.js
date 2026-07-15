@@ -1,66 +1,41 @@
-const menuToggle = document.querySelector('.menu-toggle');
+const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
-const dialog = document.querySelector('.reservation-dialog');
-const reservationForm = document.querySelector('#reservation-form');
 
 function setMenu(open) {
-  menuToggle.setAttribute('aria-expanded', String(open));
-  mobileMenu.setAttribute('aria-hidden', String(!open));
   mobileMenu.classList.toggle('open', open);
+  mobileMenu.setAttribute('aria-hidden', String(!open));
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  menuButton.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}"></i>`;
   document.body.classList.toggle('menu-open', open);
+  window.lucide?.createIcons();
 }
 
-menuToggle.addEventListener('click', () => {
-  setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+menuButton.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+
+const dialog = document.querySelector('.booking-dialog');
+document.querySelectorAll('.js-book').forEach(button => button.addEventListener('click', () => {
+  setMenu(false);
+  dialog.showModal();
+}));
+document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
 });
 
-mobileMenu.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => setMenu(false));
-});
-
-document.querySelectorAll('[data-open-reservation]').forEach((button) => {
-  button.addEventListener('click', () => {
-    setMenu(false);
-    dialog.showModal();
-    document.body.classList.add('dialog-open');
-  });
-});
-
-function closeDialog() {
-  dialog.close();
-  document.body.classList.remove('dialog-open');
-}
-
-document.querySelector('.dialog-close').addEventListener('click', closeDialog);
-dialog.addEventListener('click', (event) => {
-  if (event.target === dialog) closeDialog();
-});
-dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
-
-const today = new Date();
-const dateInput = document.querySelector('input[type="date"]');
-dateInput.min = today.toISOString().split('T')[0];
-
-reservationForm.addEventListener('submit', (event) => {
+document.getElementById('booking-form').addEventListener('submit', event => {
   event.preventDefault();
-  const name = new FormData(reservationForm).get('name');
-  const status = reservationForm.querySelector('.form-status');
-  status.textContent = `${name}，预订信息已提交，我们将尽快与您确认。`;
-  reservationForm.reset();
-  window.setTimeout(closeDialog, 2200);
+  event.currentTarget.hidden = true;
+  dialog.querySelector('.form-success').hidden = false;
 });
 
-document.querySelectorAll('.menu-tabs button').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.menu-tabs button').forEach((item) => {
-      const active = item === tab;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-selected', String(active));
-    });
-    document.querySelectorAll('.dish-card').forEach((card) => {
-      card.hidden = card.dataset.category !== tab.dataset.filter;
-    });
+document.querySelectorAll('.program-filters button').forEach(button => button.addEventListener('click', () => {
+  document.querySelector('.program-filters .active').classList.remove('active');
+  button.classList.add('active');
+  document.querySelectorAll('.program-card').forEach(card => {
+    card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
   });
-});
+}));
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+window.lucide?.createIcons({ attrs: { 'stroke-width': 1.7 } });
