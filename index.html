@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="山禾 SHANHE - 当代中式料理，以四季食材呈现山野风味。" />
+    <title>山禾 SHANHE｜当代中式料理</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="山禾首页">
+        <span class="brand-mark">山</span>
+        <span><strong>山禾</strong><small>SHANHE</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#story">关于山禾</a>
+        <a href="#menu">时令菜单</a>
+        <a href="#space">用餐空间</a>
+        <a href="#visit">到店信息</a>
+      </nav>
+      <button class="header-book" data-open-reservation>预订餐位</button>
+      <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <aside class="mobile-menu" aria-hidden="true">
+      <nav aria-label="移动端导航">
+        <a href="#story">关于山禾</a>
+        <a href="#menu">时令菜单</a>
+        <a href="#space">用餐空间</a>
+        <a href="#visit">到店信息</a>
+      </nav>
+      <button data-open-reservation>预订餐位</button>
+    </aside>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">当代中式料理 · 杭州</p>
+          <h1 id="hero-title">山禾</h1>
+          <p class="hero-lead">循四时风物，做一席有山野气息的中国菜。</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-open-reservation>即刻订座</button>
+            <a class="text-link" href="#menu">查看时令菜单 <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div><span>今日营业</span><strong>10:00–22:00</strong></div>
+          <div><span>餐厅地址</span><strong>杭州市上城区南山路 88 号</strong></div>
+        </div>
+        <a class="scroll-cue" href="#story" aria-label="向下浏览"><span></span></a>
+      </section>
+
+      <section class="story section" id="story">
+        <div class="section-kicker"><span>01</span> 我们的风味</div>
+        <div class="story-copy">
+          <h2>不追繁复，<br />只敬食材本味。</h2>
+          <div>
+            <p>山禾从江南风土出发，沿着时节寻找新鲜食材。春笋、河鲜、菌菇与新米，在火候与时间里，变成一桌熟悉又有新意的中国味道。</p>
+            <a class="dark-link" href="#menu">认识我们的菜单 <span>→</span></a>
+          </div>
+        </div>
+        <div class="story-images">
+          <figure class="image-tall"><img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=1200&q=88" alt="厨师为菜品进行最后摆盘" /></figure>
+          <figure class="image-wide"><img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1400&q=88" alt="山禾的精致中式菜品" /></figure>
+          <p class="image-note">每一道菜，<br />都有它应在的时节。</p>
+        </div>
+      </section>
+
+      <section class="menu-section section" id="menu">
+        <div class="menu-heading">
+          <div>
+            <div class="section-kicker light"><span>02</span> 本季菜单</div>
+            <h2>此刻，正当食。</h2>
+          </div>
+          <div class="menu-tabs" role="tablist" aria-label="菜单分类">
+            <button class="active" role="tab" aria-selected="true" data-filter="signature">招牌</button>
+            <button role="tab" aria-selected="false" data-filter="seasonal">时令</button>
+            <button role="tab" aria-selected="false" data-filter="dessert">甜品</button>
+          </div>
+        </div>
+        <div class="dish-grid" aria-live="polite">
+          <article class="dish-card" data-category="signature">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1000&q=88" alt="茶香脆皮鸭" /><span>主厨推荐</span></div>
+            <div class="dish-info"><div><h3>茶香脆皮鸭</h3><p>龙井烟熏 · 山楂 · 春葱</p></div><strong>¥ 168</strong></div>
+          </article>
+          <article class="dish-card" data-category="signature">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=88" alt="山菌豆腐煲" /></div>
+            <div class="dish-info"><div><h3>山菌豆腐煲</h3><p>三种山菌 · 手作豆腐 · 菜籽油</p></div><strong>¥ 88</strong></div>
+          </article>
+          <article class="dish-card" data-category="signature">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1000&q=88" alt="花雕熟醉虾" /></div>
+            <div class="dish-info"><div><h3>花雕熟醉虾</h3><p>河虾 · 十年花雕 · 青梅</p></div><strong>¥ 118</strong></div>
+          </article>
+          <article class="dish-card" data-category="seasonal" hidden>
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1000&q=88" alt="春笋烧河鲜" /><span>春日限定</span></div>
+            <div class="dish-info"><div><h3>春笋烧河鲜</h3><p>临安春笋 · 当日河鲜 · 酱香</p></div><strong>¥ 138</strong></div>
+          </article>
+          <article class="dish-card" data-category="seasonal" hidden>
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1000&q=88" alt="荠菜鲜肉春卷" /></div>
+            <div class="dish-info"><div><h3>荠菜鲜肉春卷</h3><p>新鲜荠菜 · 土猪肉 · 手工薄皮</p></div><strong>¥ 58</strong></div>
+          </article>
+          <article class="dish-card" data-category="seasonal" hidden>
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=1000&q=88" alt="豌豆火腿焖饭" /></div>
+            <div class="dish-info"><div><h3>豌豆火腿焖饭</h3><p>新豌豆 · 金华火腿 · 山泉米</p></div><strong>¥ 68</strong></div>
+          </article>
+          <article class="dish-card" data-category="dessert" hidden>
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=88" alt="桂花酒酿冰酪" /><span>人气甜品</span></div>
+            <div class="dish-info"><div><h3>桂花酒酿冰酪</h3><p>金桂 · 手工酒酿 · 水牛乳</p></div><strong>¥ 48</strong></div>
+          </article>
+          <article class="dish-card" data-category="dessert" hidden>
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1000&q=88" alt="陈皮红豆沙" /></div>
+            <div class="dish-info"><div><h3>陈皮红豆沙</h3><p>新会陈皮 · 红豆 · 海盐</p></div><strong>¥ 38</strong></div>
+          </article>
+          <article class="dish-card" data-category="dessert" hidden>
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=88" alt="龙井杏仁豆腐" /></div>
+            <div class="dish-info"><div><h3>龙井杏仁豆腐</h3><p>明前龙井 · 南杏仁 · 青梅露</p></div><strong>¥ 42</strong></div>
+          </article>
+        </div>
+        <p class="menu-footnote">菜单随时令调整，部分菜品每日限量供应。</p>
+      </section>
+
+      <section class="space-section" id="space">
+        <div class="space-photo" role="img" aria-label="山禾餐厅温暖雅致的用餐空间"></div>
+        <div class="space-content">
+          <div class="section-kicker"><span>03</span> 用餐空间</div>
+          <h2>留一席清静，<br />认真吃顿饭。</h2>
+          <p>原木、素陶与柔和灯光，构成山禾安静而松弛的空间。设有散座、景观位及可容纳 8–12 人的独立包间。</p>
+          <button class="dark-link button-reset" data-open-reservation>预订理想餐位 <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="visit-section section" id="visit">
+        <div class="section-kicker"><span>04</span> 到店信息</div>
+        <div class="visit-grid">
+          <div class="visit-title"><p>SHANHE · HANGZHOU</p><h2>山禾，<br />等你入席。</h2></div>
+          <div class="visit-detail"><span>地址</span><p>杭州市上城区南山路 88 号<br />近柳浪闻莺东门</p><a href="https://maps.google.com" target="_blank" rel="noreferrer">查看地图 →</a></div>
+          <div class="visit-detail"><span>营业时间</span><p>每日 10:00–22:00</p><small>午间正常营业</small></div>
+          <div class="visit-detail"><span>联系</span><p>0571 8888 1028<br />hello@shanhe.cn</p><button class="plain-button" data-open-reservation>在线订座 →</button></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark">山</span><span><strong>山禾</strong><small>SHANHE</small></span></a>
+      <p>山野有时，禾香有味。</p>
+      <div><span>© <span id="year"></span> SHANHE</span><a href="#top">回到顶部 ↑</a></div>
+    </footer>
+
+    <dialog class="reservation-dialog">
+      <button class="dialog-close" type="button" aria-label="关闭订座窗口">×</button>
+      <div class="dialog-heading"><span>RESERVATION</span><h2>预订餐位</h2><p>提交后，我们会尽快与您确认。</p></div>
+      <form id="reservation-form">
+        <label>称呼<input name="name" type="text" placeholder="您的姓名" required /></label>
+        <label>手机<input name="phone" type="tel" placeholder="用于接收确认信息" required /></label>
+        <div class="form-row"><label>日期<input name="date" type="date" required /></label><label>人数<select name="guests"><option>2 位</option><option>3 位</option><option>4 位</option><option>5 位</option><option>6 位及以上</option></select></label></div>
+        <label>备注<textarea name="note" rows="3" placeholder="忌口、儿童座椅或包间需求"></textarea></label>
+        <button class="button button-primary" type="submit">提交预订</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
